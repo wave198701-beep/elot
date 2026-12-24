@@ -1,0 +1,121 @@
+// EcomPilot：「模型中心」的界面文字（1.0-F）。
+const ZH = {
+  navLabel: "模型中心",
+  title: "模型中心",
+  subtitle: "用你自己的模型。选一家，填一次 API Key，对话和数字员工就都能用。",
+  loading: "正在读取模型设置…",
+  keySaved: (hint: string) => `已填 Key（末 4 位 ${hint}）`,
+  keyNone: "还没填 Key",
+  keyPlaceholder: (label: string) => `粘贴${label}的 API Key`,
+  save: "保存并测试",
+  retest: "测试连接",
+  clear: "清除 Key",
+  getKey: "去拿 Key",
+  model: "主模型（写回复、写诊断）",
+  quickModel: "小模型（评价分类、写标题）",
+  modelHint: "模型名，以服务商控制台为准",
+  baseUrl: "接口地址（兼容 OpenAI，写到 /v1 为止）",
+  baseUrlPlaceholder: "https://example.com/v1",
+  advanced: "模型和地址",
+  saveModels: "保存模型",
+  modelsSaved: "模型已保存",
+  testing: "正在测试…",
+  testHint: "测试会给两个模型各发一句话，费用极少，从你的账户扣。",
+  testOk: "两个模型都能用",
+  testItem: (model: string, message: string) => `${model}：${message}`,
+  chatReady: "对话里也能选这家了",
+  chatFailed: "Key 已保存，数字员工能用；但没能加到对话里，请到「设置 → 模型」里手动添加",
+  cleared: "Key 已清除",
+  clearedChatLeft: "Key 已清除。你在「设置 → 模型」里自己加过这一家，那里的 Key 要到那里删",
+  alsoVisual: "这把 Key 也用来做主图、详情页和短视频。",
+  chatCopyNote:
+    "Key 都加密保存在这台电脑上，只有这台电脑的这个 Windows 用户能解开。换电脑或重装系统后要重新填。",
+  noEncryption: "这台电脑不支持系统加密，不能保存 API Key",
+  employeesTitle: "数字员工用哪家",
+  employeesHint: "分类评价、写诊断、写回复草稿时用。只能选填好 Key 的。",
+  auto: "自动选（推荐）",
+  claude: "本机 Claude（会员订阅）",
+  employeesSaved: "已保存，数字员工下次干活就用它",
+  planTitle: "会员套餐（只能用于对话）",
+  planHint:
+    "豆包、千问、智谱都规定：会员套餐只能在 AI 工具里由人使用，不能跑自动任务，违规可能停用套餐或封号。所以数字员工不会用会员 Key。能不能在本软件里对话，请以服务商的答复为准。",
+  planKind: "套餐",
+  planSave: "用于对话",
+  planDone: "已加到对话里，在输入框的模型列表里选它",
+  planFailed: (reason: string) => `没加上：${reason}`,
+  glmPlanTitle: "智谱 GLM Coding Plan",
+  glmPlanHint:
+    "通过你电脑上的 Claude Code 使用（它在智谱的支持名单里）。要先装好 Claude Code，填好后到「店铺 → Claude / Codex」里选「用 API Key 对话」。",
+  glmPlanDone: "已保存，到「店铺 → Claude / Codex」里选「用 API Key 对话」",
+  plans: {
+    "volcengine-coding-plan": "豆包 · 方舟 Coding Plan",
+    "volcengine-agent-plan": "豆包 · 方舟 Agent Plan",
+    "qwen-coding-plan-cn": "千问 · 百炼 Coding Plan",
+    "qwen-token-plan-team-cn": "千问 · 百炼 Token Plan",
+  },
+};
+
+const EN: typeof ZH = {
+  navLabel: "Models",
+  title: "Models",
+  subtitle: "Bring your own model. Enter an API key once; chat and digital employees both use it.",
+  loading: "Loading model settings…",
+  keySaved: (hint: string) => `Key saved (ends with ${hint})`,
+  keyNone: "No key yet",
+  keyPlaceholder: (label: string) => `Paste your ${label} API key`,
+  save: "Save and test",
+  retest: "Test connection",
+  clear: "Remove key",
+  getKey: "Get a key",
+  model: "Main model (replies, diagnoses)",
+  quickModel: "Small model (tagging, titles)",
+  modelHint: "Model name as shown in the provider console",
+  baseUrl: "API address (OpenAI-compatible, up to /v1)",
+  baseUrlPlaceholder: "https://example.com/v1",
+  advanced: "Models and address",
+  saveModels: "Save models",
+  modelsSaved: "Models saved",
+  testing: "Testing…",
+  testHint: "The test sends one short message to each model; the tiny cost is billed to you.",
+  testOk: "Both models work",
+  testItem: (model: string, message: string) => `${model}: ${message}`,
+  chatReady: "Also available in chat",
+  chatFailed:
+    "Key saved for digital employees, but it could not be added to chat. Add it under Settings → Models",
+  cleared: "Key removed",
+  clearedChatLeft:
+    "Key removed. You added this provider under Settings → Models yourself; remove that key there",
+  alsoVisual: "This key is also used for product images, detail pages and videos.",
+  chatCopyNote:
+    "Keys are encrypted on this computer and only this Windows user can open them. Enter them again after moving to another computer or reinstalling the system.",
+  noEncryption: "This computer can't encrypt secrets, so API keys can't be saved",
+  employeesTitle: "Model for digital employees",
+  employeesHint: "Used to tag reviews and write diagnoses and reply drafts. Needs a saved key.",
+  auto: "Automatic (recommended)",
+  claude: "Local Claude (subscription)",
+  employeesSaved: "Saved. Digital employees will use it next time",
+  planTitle: "Subscription plans (chat only)",
+  planHint:
+    "Doubao, Qwen and Zhipu only allow plans to be used by a person inside AI tools. Automated use can get the plan suspended or the account banned, so digital employees never use plan keys. Check with the provider whether chat in this app is allowed.",
+  planKind: "Plan",
+  planSave: "Use in chat",
+  planDone: "Added to chat. Pick it from the model list in the message box",
+  planFailed: (reason: string) => `Could not add it: ${reason}`,
+  glmPlanTitle: "Zhipu GLM Coding Plan",
+  glmPlanHint:
+    "Runs through Claude Code on your computer (on Zhipu's supported list). Install Claude Code first, then choose “Chat with API key” under Shops → Claude / Codex.",
+  glmPlanDone: "Saved. Choose “Chat with API key” under Shops → Claude / Codex",
+  plans: {
+    "volcengine-coding-plan": "Doubao · Ark Coding Plan",
+    "volcengine-agent-plan": "Doubao · Ark Agent Plan",
+    "qwen-coding-plan-cn": "Qwen · Bailian Coding Plan",
+    "qwen-token-plan-team-cn": "Qwen · Bailian Token Plan",
+  },
+};
+
+export type ModelCenterText = typeof ZH;
+export type ChatPlanId = keyof ModelCenterText["plans"];
+
+export function modelCenterText(locale: string): ModelCenterText {
+  return locale.toLowerCase().startsWith("zh") ? ZH : EN;
+}

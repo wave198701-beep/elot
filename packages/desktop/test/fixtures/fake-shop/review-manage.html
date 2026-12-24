@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>评价管理 - 本机假后台</title></head>
+<body>
+<div class="comment-list">
+  <div class="comment-item" data-id="rv-2001">
+    <div class="buyer-info"><span class="nick">小***花</span></div>
+    <div class="rate-tag"><span>差评</span></div>
+    <div class="content"><p>收到就开线了，质量太差</p></div>
+    <div class="ops"><button class="open-reply">回复</button><button>举报</button></div>
+    <div class="reply-area"></div>
+  </div>
+  <div class="comment-item" data-id="rv-2002">
+    <div class="rate-tag"><span>中评</span></div>
+    <div class="content"><p>物流有点慢，东西还行</p></div>
+    <div class="seller-reply">掌柜回复：感谢您的耐心等待。</div>
+    <div class="ops"><button class="open-reply">回复</button></div>
+    <div class="reply-area"></div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll(".open-reply").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".comment-item");
+      var area = item.querySelector(".reply-area");
+      if (area.querySelector("textarea")) return;
+      area.innerHTML = '<form class="reply-form"><textarea maxlength="500"></textarea><button type="button" class="submit">提交</button><button type="button" class="cancel">取消</button></form>';
+      area.querySelector(".submit").addEventListener("click", function () {
+        var text = area.querySelector("textarea").value;
+        if (!text) return;
+        area.innerHTML = '<div class="seller-reply">掌柜回复：' + text.replace(/</g, "&lt;") + "</div>";
+        window.__submitted = (window.__submitted || 0) + 1;
+      });
+    });
+  });
+</script>
+</body></html>

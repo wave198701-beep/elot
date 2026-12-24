@@ -1,0 +1,6 @@
+<!-- 由 branding/scripts/apply-brand.mjs 生成，不要手改。BDZD 波形标，EcomPilot 用橙色波线区分。 -->
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="15" fill="#0F1216"/>
+  <path d="M10 39 C17 39 19 20 25 20 S33 44 39 44 S45 29 49 29" stroke="#FF8A3D" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="52" cy="29" r="6" fill="#F2F5F8"/>
+</svg>

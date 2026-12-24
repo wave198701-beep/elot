@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>编辑宝贝 - 本机假后台</title></head>
+<body>
+<div class="item-id">宝贝ID：1234567890</div>
+<div class="form">
+  <div class="row"><span class="label">*宝贝标题</span><div class="field"><input type="text" class="title" value="纯棉宽松短袖T恤女夏季新款"></div></div>
+  <div class="row"><span class="label">一口价（元）</span><div class="field"><input type="text" class="price" value="100.00"></div></div>
+  <div class="row images">
+    <span class="label">宝贝图片</span>
+    <div class="slots">
+      <div class="slot"><img src="data:image/png;base64,AAAA" alt=""><input type="file" accept="image/*"></div>
+      <div class="slot"><img src="data:image/png;base64,AAAA" alt=""><input type="file" accept="image/*"></div>
+      <div class="slot"><input type="file" accept="image/*"></div>
+      <div class="slot"><input type="file" accept="image/*"></div>
+      <div class="slot"><input type="file" accept="image/*"></div>
+    </div>
+  </div>
+</div>
+<div class="footer"><button type="button" class="submit">提交宝贝信息</button></div>
+<div class="toast"></div>
+<script>
+  // 选了文件后这个图片位出现缩略图（测试里用 change 事件模拟主进程放文件）。
+  document.querySelectorAll('.slot input[type="file"]').forEach(function (input) {
+    input.addEventListener("change", function () {
+      var slot = input.parentElement;
+      if (slot.querySelector("img")) return;
+      var img = document.createElement("img");
+      img.src = "data:image/png;base64,BBBB";
+      slot.insertBefore(img, input);
+      window.__uploaded = (window.__uploaded || 0) + 1;
+    });
+  });
+  document.querySelector(".submit").addEventListener("click", function () {
+    window.__saved = {
+      price: document.querySelector(".price").value,
+      images: document.querySelectorAll(".slot img").length,
+    };
+    document.querySelector(".toast").textContent = "修改成功";
+  });
+</script>
+</body></html>

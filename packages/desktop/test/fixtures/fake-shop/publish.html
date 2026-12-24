@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>发布宝贝 - 本机假后台</title></head>
+<body>
+<div class="form">
+  <div class="row"><span class="label">*宝贝标题</span><div class="field"><input type="text" class="title" maxlength="60"></div></div>
+  <div class="row"><span class="label">一口价（元）</span><div class="field"><input type="text" class="price"></div></div>
+  <div class="row"><span class="label">总库存</span><div class="field"><input type="text" class="stock" value="0"></div></div>
+</div>
+<div class="footer"><button type="button" class="draft">保存草稿</button><button type="button" class="publish">发布</button></div>
+<div class="toast"></div>
+<script>
+  document.querySelector(".draft").addEventListener("click", function () {
+    window.__draft = { title: document.querySelector(".title").value, price: document.querySelector(".price").value };
+    document.querySelector(".toast").textContent = "保存成功";
+  });
+  document.querySelector(".publish").addEventListener("click", function () {
+    document.body.setAttribute("data-published", "yes");
+  });
+</script>
+</body></html>

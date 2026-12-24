@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "taobao-seller",
+  "version": "0.1.0",
+  "name": "淘宝卖家后台",
+  "platform": "taobao",
+  "pages": [
+    {
+      "type": "reviews",
+      "label": "评价管理",
+      "match": {
+        "hosts": ["myseller.taobao.com", "rate.taobao.com", "qn.taobao.com"],
+        "paths": ["comment", "[Rr]ate"],
+        "priority": 10
+      },
+      "authRequired": true,
+      "resources": [
+        {
+          "id": "reviews",
+          "label": "当前页的评价（原文、评价结果、商品、日期；不含买家昵称）",
+          "collector": "collectors/reviews.js",
+          "schema": "TaobaoReviewList"
+        }
+      ],
+      "suggestions": [
+        {
+          "label": "这一页评价里买家反映了什么问题",
+          "prompt": "采集当前页的评价，按物流、质量、描述不符、服务、价格分类统计，列出差评和中评的原文要点，说明数据来自哪个页面、什么时候采集。",
+          "needs": ["reviews"]
+        }
+      ]
+    }
+  ],
+  "rateLimit": { "minIntervalMs": 10000, "dailyQuota": 80 }
+}

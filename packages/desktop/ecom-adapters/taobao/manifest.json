@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "taobao",
+  "version": "0.1.0",
+  "name": "淘宝 / 天猫",
+  "platform": "taobao",
+  "pages": [
+    {
+      "type": "search",
+      "label": "淘宝搜索结果",
+      "match": { "hosts": ["s.taobao.com"], "paths": ["^/search"], "priority": 10 },
+      "authRequired": false,
+      "resources": [
+        {
+          "id": "search-items",
+          "label": "当前页搜索结果",
+          "collector": "collectors/search.js",
+          "schema": "TaobaoSearchList"
+        }
+      ],
+      "suggestions": [
+        {
+          "label": "分析这个关键词的价格分布",
+          "prompt": "采集当前搜索结果，按价格区间统计商品数量，列出销量最高的 10 个商品和它们的价格，并说明数据来自哪个页面、什么时候采集。",
+          "needs": ["search-items"]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "label": "商品详情",
+      "match": {
+        "hosts": ["item.taobao.com", "detail.tmall.com", "detail.tmall.hk"],
+        "paths": ["^/item\\.htm"],
+        "priority": 10
+      },
+      "authRequired": false,
+      "resources": [
+        {
+          "id": "item-detail",
+          "label": "商品标题、价格、销量",
+          "collector": "collectors/item.js",
+          "schema": "TaobaoItemDetail"
+        }
+      ],
+      "suggestions": [
+        {
+          "label": "记录这个商品今天的价格",
+          "prompt": "采集当前商品的标题、价格和销量，和之前采集过的同一商品比较价格变化，说明每个数字的来源。",
+          "needs": ["item-detail"]
+        }
+      ]
+    }
+  ],
+  "rateLimit": { "minIntervalMs": 5000, "dailyQuota": 300 }
+}

@@ -1,0 +1,57 @@
+{
+  "$comment": "品牌的唯一来源。改完运行 pnpm brand:apply，再提交生成的文件。软件名「波动数字电商」，安装目录和程序文件叫 ELOT。",
+  "displayName": "波动数字电商",
+  "productName": "ELOT",
+  "productNameZh": "波动数字电商",
+  "description": "波动数字电商：电商 AI 运营助理",
+  "author": "波动数字电商",
+  "homepage": "https://ecompilot.invalid",
+  "maintainerEmail": "dev@ecompilot.invalid",
+  "appId": "dev.ecompilot.app",
+  "previewSuffix": "Preview",
+  "windowsAumidDev": "dev.ecompilot.app.dev",
+  "deepLinkScheme": "ecompilot",
+  "linuxExecutableName": "ecompilot",
+  "$dataBaseDirName": "数据目录名和 Electron userData 目录名保持 EcomPilot（改名前的名字），改名后店铺登录、设置和数据都还在原处。",
+  "dataBaseDirName": "EcomPilot",
+  "installManifestName": ".ecompilot-install-manifest",
+  "icon": {
+    "background": "#1F6FEB",
+    "foreground": "#FFFFFF",
+    "text": "EP"
+  },
+  "zcodeServicesOrigin": "https://zcode-services-disabled.invalid",
+  "zcodeServices": {
+    "$comment": "false：关闭智谱 / ZCode 的在线服务——构建期不写入任何上报地址（ARMS、事件上报、Agent OTLP），不开自动更新；运行时关闭智谱账号登录（Z.ai、BigModel）和模型遥测。",
+    "enabled": false
+  },
+  "developerSurfaces": {
+    "$comment": "false：隐藏只有程序员才用的界面入口（Git、worktree、代码 diff、SSH/WSL 远程、模拟器、电脑操控）。只隐藏入口，AI 的命令行、文件、脚本、浏览器工具不受影响。",
+    "enabled": false
+  },
+  "providerCatalog": {
+    "$comment": "从 upstream 的 config/provider/zcode-builtin.json 生成：删除智谱账号型提供方和下列模板，以及只属于它们的规则。智谱按量计费的 API Key 模板保留（1.0-F，用户选了才会连）",
+    "removeTemplateIds": ["zai-api", "zai-standard-api", "bigmodel-api"],
+    "renameTemplates": {
+      "bigmodel-standard-api": { "zh-CN": "智谱 GLM", "en-US": "Zhipu GLM" }
+    },
+    "removeProviderIdPrefixes": ["account:"],
+    "removeSiteBaseUrlPatterns": ["bigmodel\\.cn", "z\\.ai", "zhipu"]
+  },
+  "mark": {
+    "$comment": "BDZD 波形标。EcomPilot 把波线换成橙色以区分 BDZD 本体（绿色）；形状、方块、落点不变。",
+    "baseName": "BDZD",
+    "tile": "#0F1216",
+    "tileBorder": "#2A313B",
+    "wave": "#FF8A3D",
+    "dot": [52.5, 29, 4.2],
+    "viewBox": 64,
+    "tileRadius": 15,
+    "wavePath": "M11 38 C17 38 19 21 25 21 S33 43 39 43 S45 29 50 29",
+    "waveStroke": 5,
+    "smallWavePath": "M10 39 C17 39 19 20 25 20 S33 44 39 44 S45 29 49 29",
+    "smallWaveStroke": 8,
+    "smallDot": [52, 29, 6],
+    "dotColor": "#F2F5F8"
+  }
+}

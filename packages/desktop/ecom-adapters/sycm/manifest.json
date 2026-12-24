@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "sycm",
+  "version": "0.1.0",
+  "name": "生意参谋",
+  "platform": "taobao",
+  "pages": [
+    {
+      "type": "core",
+      "label": "生意参谋核心指标",
+      "match": {
+        "hosts": ["sycm.taobao.com"],
+        "paths": ["^/portal/", "^/flow/", "^/cc/", "^/qos/", "^/bda/"],
+        "priority": 10
+      },
+      "authRequired": true,
+      "resources": [
+        {
+          "id": "core-metrics",
+          "label": "当天核心指标（访客、支付金额、转化率等）",
+          "collector": "collectors/core.js",
+          "schema": "SycmCoreMetrics"
+        }
+      ],
+      "suggestions": [
+        {
+          "label": "看看这一天的核心指标",
+          "prompt": "采集生意参谋当前页面的核心指标，和之前几天的数据比较，指出变化最大的指标，每个数字都说明来源。",
+          "needs": ["core-metrics"]
+        }
+      ]
+    }
+  ],
+  "rateLimit": { "minIntervalMs": 10000, "dailyQuota": 100 }
+}

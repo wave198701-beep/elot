@@ -1,0 +1,21 @@
+{
+  "name": "@ecom/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EcomPilot 电商核心：契约、校验、适配器清单与页面匹配（纯 TypeScript，不依赖 Electron）",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    },
+    "./shopsBridge": {
+      "types": "./dist/shopsBridge.d.ts",
+      "default": "./src/shopsBridge.ts"
+    }
+  },
+  "dependencies": {
+    "zod": "4.6.5"
+  }
+}

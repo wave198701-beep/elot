@@ -1,0 +1,49 @@
+/*
+ * EcomPilot 主题：BDZD 设计令牌（design/brand/tokens.json）+ EcomPilot 橙色强调色。
+ * styles.css 里 @theme、.dark、.theme-zai-light、.theme-zai-dark 都会设这些变量，且 .theme-zai-* 写在后面；
+ * 这里用 :root:not(.dark) 和 :root.dark（特异性 0,2,0）稳定覆盖，与引入顺序无关。
+ * 只改底色、面板、强调色和焦点色；主按钮（primary）仍是中性黑白，避免大面积橙色。
+ */
+:root:not(.dark) {
+  --ecom-accent: #e8691f;
+  --ecom-accent-strong: #c4520f;
+  --ecom-accent-soft: #fff1e6;
+  --ecom-accent-ring: color-mix(in oklab, #e8691f 35%, transparent);
+  --ecom-card-shadow: 0 1px 2px rgb(15 18 22 / 0.04), 0 4px 14px rgb(15 18 22 / 0.05);
+
+  /* 主区域保持白色；侧栏、窗口外框用带一点冷调的浅灰，和 BDZD 深色底同一色系。 */
+  --color-brand: var(--ecom-accent);
+  --color-accent: var(--ecom-accent-soft);
+  --color-background: #f7f8fa;
+  --color-background-win-alt: #eceef2;
+  --color-sidebar: #eff1f4;
+  --color-tab: #eff1f4;
+  --color-menu-hover: #f1f3f5;
+}
+
+:root.dark {
+  --ecom-accent: #ff8a3d;
+  --ecom-accent-strong: #ffa466;
+  --ecom-accent-soft: color-mix(in oklab, #ff8a3d 14%, transparent);
+  --ecom-accent-ring: color-mix(in oklab, #ff8a3d 40%, transparent);
+  --ecom-card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+
+  /* BDZD 令牌：ground #0F1216 / sidebar #12161B / surface #171B21 */
+  --color-brand: var(--ecom-accent);
+  --color-accent: var(--ecom-accent-soft);
+  --color-background: #0f1216;
+  --color-header: #0f1216;
+  --color-panel: #0f1216;
+  --color-sidebar: #12161b;
+  /* Windows 下侧栏和窗口外框用 win-alt，不改会露出中性灰，和 BDZD 蓝黑底不统一。 */
+  --color-background-win-alt: #12161b;
+  --color-card: #171b21;
+  --color-card-selected: #222831;
+  --color-popover: #171b21;
+  --color-popover-header: #1d222a;
+  --color-input: #171b21;
+  --color-input-focused: #12161b;
+  --color-menu: #12161b;
+  --color-menu-hover: #1d222a;
+  --color-tab-active: #0f1216;
+}
