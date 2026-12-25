@@ -11,6 +11,22 @@
 
 Website (Chinese), including what is unfinished: <https://wave198701-beep.github.io/elot-site/>
 
+## Download
+
+**[Windows trial installer](https://github.com/wave198701-beep/elot/releases/tag/v4.2.0-elot.1)** (64-bit, about 195 MB). It is not code-signed, so Windows shows an "Unknown publisher" warning; check the SHA-256 on the release page first. Installed on Windows 11 only so far; Windows 10 is untested.
+
+## Screens
+
+| Home                                         | Shops                                   |
+| -------------------------------------------- | --------------------------------------- |
+| ![Home](docs/images/home.jpg)                | ![Shops](docs/images/shops.jpg)         |
+| **Approval inbox**                           | **Daily report**                        |
+| ![Approval inbox](docs/images/approvals.jpg) | ![Daily report](docs/images/report.jpg) |
+| **Product images**                           | **Model center**                        |
+| ![Product images](docs/images/visual.jpg)    | ![Model center](docs/images/models.jpg) |
+
+The interface is mainly in Chinese. Shops and numbers in the screenshots are demo data.
+
 ## Features
 
 - Separate window per shop, data collection, daily reports and alerts (Taobao and Tmall only). People always sign in themselves.

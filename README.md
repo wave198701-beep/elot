@@ -11,6 +11,22 @@
 
 详细介绍见 **[项目介绍](docs/介绍.md)** 和 [介绍网站](https://wave198701-beep.github.io/elot-site/)，网站上列了还没验证和还没做的地方。截图里的店铺和数字都是演示数据。
 
+## 下载
+
+**[Windows 试用版安装包](https://github.com/wave198701-beep/elot/releases/tag/v4.2.0-elot.1)**（64 位，约 195 MB）。没有代码签名，安装时 Windows 会提示「未知发布者」，请先按下载页的说明核对校验码。只在 Windows 11 上装过，没测过 Windows 10。
+
+## 界面
+
+| 首页                                     | 店铺                                |
+| ---------------------------------------- | ----------------------------------- |
+| ![首页](docs/images/home.jpg)            | ![店铺](docs/images/shops.jpg)      |
+| **审批收件箱**                           | **日报**                            |
+| ![审批收件箱](docs/images/approvals.jpg) | ![日报](docs/images/report.jpg)     |
+| **做主图**                               | **模型中心**                        |
+| ![做主图](docs/images/visual.jpg)        | ![模型中心](docs/images/models.jpg) |
+
+每个界面的说明见 [项目介绍](docs/介绍.md)。
+
 ## 能做什么
 
 - **店铺与日报**：每个店铺一个独立窗口，登录由你本人完成；采集经营数据，生成日报和告警。自动采集和操作目前只支持淘宝、天猫。
